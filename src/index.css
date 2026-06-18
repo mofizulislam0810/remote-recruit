@@ -10,14 +10,20 @@
   --font-family-sans: 'Inter', system-ui, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* NOTE: Do NOT add an unlayered `* { margin:0; padding:0 }` reset here.
+   Tailwind v4 emits all utilities inside cascade layers, and unlayered
+   rules beat layered ones — a global reset would override every margin/
+   padding utility (pt-32, mx-auto, mb-5, ...). Tailwind preflight already
+   resets margins/padding correctly within its base layer. */
 
 html {
   scroll-behavior: smooth;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -34,34 +40,6 @@ body {
   pointer-events: auto;
 }
 
-/* Wave SVG fills */
-.wave-fill-dark { fill: #0f2060; }
-.wave-fill-white { fill: #ffffff; }
-.wave-fill-gray { fill: #f8fafc; }
-
-/* Gradient backgrounds */
-.hero-gradient {
-  background: linear-gradient(135deg, #0f2060 0%, #1a3a8f 40%, #1e4bb8 100%);
-}
-
-.section-gradient {
-  background: linear-gradient(135deg, #1a3a8f 0%, #1e4bb8 60%, #2563eb 100%);
-}
-
-/* Glow effects */
-.btn-glow:hover {
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
-}
-
-.card-hover {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-}
-
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -72,15 +50,4 @@ body {
 ::-webkit-scrollbar-thumb {
   background: #1a3a8f;
   border-radius: 3px;
-}
-
-/* FAQ accordion */
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s ease;
-}
-
-.faq-answer.open {
-  max-height: 400px;
 }

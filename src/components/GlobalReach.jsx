@@ -1,120 +1,16 @@
-import { Globe, Search, Star, Briefcase } from 'lucide-react'
+import Container from './ui/Container'
+import SectionHeading from './ui/SectionHeading'
 
-function MockJobCard({ role, name, type, delay }) {
+/* Person-style avatar with gold ring (dark hair + skin tone) */
+function PersonAvatar({ size = 48 }) {
   return (
     <div
-      data-aos="fade-left"
-      data-aos-delay={delay}
-      className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 shadow-md border border-gray-100 card-hover"
+      className="rounded-full bg-white shrink-0"
+      style={{ width: size, height: size, border: '2.5px solid #fbbf24', padding: '2px' }}
     >
-      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#1a3a8f] to-[#06b6d4] flex items-center justify-center flex-shrink-0">
-        <span className="text-white text-xs font-bold">{name[0]}</span>
-      </div>
-      <div className="flex-1 min-w-0">
-        <div className="text-xs text-[#06b6d4] font-medium truncate">{type}</div>
-        <div className="text-sm font-semibold text-gray-800 truncate">{name}</div>
-      </div>
-      <div className="flex items-center gap-1 text-yellow-400">
-        <Star size={12} fill="currentColor" />
-        <span className="text-xs text-gray-500">4.9</span>
-      </div>
-    </div>
-  )
-}
-
-function MockAppUI() {
-  return (
-    <div className="relative">
-      {/* Main app window */}
-      <div
-        data-aos="fade-left"
-        data-aos-delay="100"
-        className="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden w-full max-w-xs mx-auto md:max-w-sm"
-      >
-        {/* App header */}
-        <div className="bg-gradient-to-r from-[#0f2060] to-[#1e4bb8] px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded bg-[#06b6d4] flex items-center justify-center">
-              <span className="text-white text-xs font-bold">R</span>
-            </div>
-            <span className="text-white text-xs font-semibold">Let's Find Work</span>
-          </div>
-          <div className="flex gap-1">
-            <div className="w-2 h-2 rounded-full bg-red-400" />
-            <div className="w-2 h-2 rounded-full bg-yellow-400" />
-            <div className="w-2 h-2 rounded-full bg-green-400" />
-          </div>
-        </div>
-
-        {/* Search bar mock */}
-        <div className="px-4 py-3 border-b border-gray-100">
-          <div className="flex items-center gap-2 bg-gray-50 rounded-lg px-3 py-2">
-            <Search size={14} className="text-gray-400" />
-            <span className="text-xs text-gray-400">Search jobs worldwide...</span>
-          </div>
-        </div>
-
-        {/* Filter pills */}
-        <div className="px-4 py-2 flex gap-2 border-b border-gray-50">
-          {['All', 'Remote', 'Full-Time', 'Part-Time'].map((f, i) => (
-            <span
-              key={f}
-              className={`text-xs px-2 py-1 rounded-full font-medium ${
-                i === 0
-                  ? 'bg-[#1a3a8f] text-white'
-                  : 'bg-gray-100 text-gray-500'
-              }`}
-            >
-              {f}
-            </span>
-          ))}
-        </div>
-
-        {/* Job listings */}
-        <div className="p-4 space-y-3 bg-gray-50">
-          {[
-            { title: 'Python Developer', company: 'TechCorp', type: 'Remote · Full-Time' },
-            { title: 'Front End Wizard', company: 'PixelStudio', type: 'Remote · Contract' },
-            { title: 'UX Designer', company: 'DesignHub', type: 'Remote · Part-Time' },
-          ].map((job, i) => (
-            <div
-              key={job.title}
-              data-aos="fade-up"
-              data-aos-delay={200 + i * 100}
-              className="bg-white rounded-xl p-3 shadow-sm border border-gray-100 card-hover"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#1a3a8f] to-[#06b6d4] flex items-center justify-center flex-shrink-0">
-                  <Briefcase size={14} className="text-white" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs text-[#06b6d4] font-medium">{job.type}</div>
-                  <div className="text-sm font-semibold text-gray-800 truncate">{job.company}</div>
-                </div>
-                <div className="text-xs text-gray-400 bg-gray-50 px-2 py-1 rounded-full">Apply</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Floating badge */}
-      <div
-        data-aos="zoom-in"
-        data-aos-delay="500"
-        className="absolute -bottom-4 -right-4 md:-right-8 bg-[#06b6d4] rounded-2xl px-4 py-3 shadow-xl text-white"
-      >
-        <div className="text-2xl font-extrabold">195</div>
-        <div className="text-xs opacity-90">Countries</div>
-      </div>
-
-      {/* Globe badge */}
-      <div
-        data-aos="zoom-in"
-        data-aos-delay="600"
-        className="absolute -top-4 -left-4 md:-left-8 bg-white rounded-2xl px-4 py-3 shadow-xl border border-gray-100"
-      >
-        <Globe size={28} className="text-[#1a3a8f]" />
+      <div className="w-full h-full rounded-full overflow-hidden relative" style={{ background: 'linear-gradient(180deg, #b8895f 0%, #9a6a42 100%)' }}>
+        <div style={{ position: 'absolute', top: '-2px', left: '-2px', right: '-2px', height: '52%', background: 'radial-gradient(ellipse at center bottom, #1a0f08 0%, #2d1810 80%)', borderRadius: '50% 50% 45% 45%' }} />
+        <div style={{ position: 'absolute', bottom: '6%', left: '50%', transform: 'translateX(-50%)', width: '58%', height: '52%', borderRadius: '50%', background: 'linear-gradient(160deg, #cfa074 0%, #a8764a 100%)' }} />
       </div>
     </div>
   )
@@ -122,54 +18,146 @@ function MockAppUI() {
 
 export default function GlobalReach() {
   return (
-    <section id="features" className="bg-white py-20 md:py-32 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
-          {/* Text content */}
-          <div className="flex-1 text-center lg:text-left" data-aos="fade-right">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#e0f2fe] text-[#1a3a8f] text-sm font-semibold mb-6">
-              Global Reach
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight mb-6">
-              The First Fully Global Job Board,{' '}
-              <span className="text-[#1a3a8f]">Anywhere, Ever</span>
-            </h2>
-            <p className="text-gray-600 text-lg leading-relaxed mb-8">
-              RemoteRecruit connects candidates with opportunities around the world.
-              With today's remote-first workforce, you need to be able to find the best
-              jobs and the best people for them, wherever they may be.
-            </p>
+    <section id="features" className="bg-white py-16 md:py-[70px] overflow-hidden">
+      <Container>
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-[70px]">
 
-            {/* Feature highlights */}
-            <div className="grid grid-cols-2 gap-4 mb-8">
-              {[
-                { icon: '🌍', text: 'Jobs in 195+ countries' },
-                { icon: '⚡', text: 'Instant job matching' },
-                { icon: '🔒', text: 'No fees, no paywalls' },
-                { icon: '🤝', text: 'Direct connections' },
-              ].map((item) => (
-                <div key={item.text} className="flex items-center gap-2 text-sm text-gray-700">
-                  <span className="text-xl">{item.icon}</span>
-                  <span>{item.text}</span>
+          {/* ── Left: Text ── */}
+          <div className="flex-1 w-full text-center lg:text-left" data-aos="fade-right">
+            <SectionHeading
+              pill="Global Reach"
+              title="The First Fully Global Job Board, Anywhere, Ever"
+              subtitle="RemoteRecruit connects candidates with opportunities around the world. With today's remote-first workforce, you need to be able to find the best jobs and the best people for them, wherever they may be."
+              align="left"
+              className="lg:items-start items-center"
+            />
+          </div>
+
+          {/* ── Right: Framed mockup ── */}
+          <div className="flex-1 w-full max-w-xl lg:max-w-none relative" data-aos="fade-left">
+            {/* Outer soft frame */}
+            <div
+              className="relative rounded-3xl p-5 pb-20 sm:pb-[90px] shadow-[0_20px_60px_rgba(30,58,138,0.08)]"
+              style={{ background: 'linear-gradient(160deg, #f8fafc 0%, #eef2f9 100%)' }}
+            >
+              {/* Blue dot top-left */}
+              <div className="absolute top-3.5 left-3.5 w-4 h-4 rounded-full bg-[#2563eb] z-[5]" />
+
+              {/* ── App window ── */}
+              <div className="bg-white rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] overflow-hidden flex ml-6 border border-[#eef2f7]">
+                {/* Navy sidebar */}
+                <div
+                  className="w-[34px] flex flex-col items-center py-3.5 gap-3.5 shrink-0"
+                  style={{ background: 'linear-gradient(180deg, #1a3a8f 0%, #1e4bb8 100%)' }}
+                >
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <div key={i} className="w-[18px] h-[5px] rounded-[3px]" style={{ background: i === 1 ? '#06b6d4' : 'rgba(255,255,255,0.35)' }} />
+                  ))}
                 </div>
-              ))}
+
+                {/* Main content */}
+                <div className="flex-1 px-3.5 py-3">
+                  <div className="flex justify-between items-start mb-2.5">
+                    <div>
+                      <div className="text-[8px] text-gray-400">Welcome Max</div>
+                      <div className="text-sm font-extrabold text-gray-900">Let's Find Work</div>
+                    </div>
+                    <div className="flex items-center gap-1 bg-gray-100 rounded-md px-2 py-1">
+                      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth={2.5}><circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" /></svg>
+                      <span className="text-[7px] text-gray-400">Search</span>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-1.5 mb-2">
+                    <div className="flex-1 flex items-center justify-between border border-gray-200 rounded-md px-2 py-1">
+                      <span className="text-[7px] text-gray-400">Most Recent Jobs</span>
+                      <span className="text-[7px] text-gray-400">▾</span>
+                    </div>
+                    <div className="flex-1 flex items-center gap-1 border border-gray-200 rounded-md px-2 py-1">
+                      <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth={2.5}><circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" /></svg>
+                      <span className="text-[7px] text-gray-400">Search</span>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-1 mb-2.5">
+                    {['UI/UX', 'Front End', 'Back End', 'Data Science', 'Sales'].map((tab, i) => (
+                      <span key={tab} className={`text-[7px] px-1.5 py-[3px] rounded-[5px] font-semibold shrink-0 ${i === 0 ? 'bg-[#1a3a8f] text-white' : 'bg-gray-100 text-gray-500'}`}>
+                        {tab}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex gap-2.5">
+                    <div className="flex-[1.5]">
+                      <div className="text-[8px] font-bold text-gray-400 mb-1.5">Recent Jobs</div>
+                      <div className="border border-gray-100 rounded-lg p-2 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+                        <div className="flex items-center gap-[3px] mb-[3px] flex-wrap">
+                          <div className="w-3 h-3 rounded bg-[#1a3a8f]" />
+                          <span className="text-[7px] font-bold text-gray-900">Bungie</span>
+                          <span className="text-[6px] text-gray-400">/ HOURLY / 3 Months / English / 12h</span>
+                          <span className="ml-auto text-[6px] px-1.5 py-px rounded-[3px] bg-[#dbeafe] text-[#1a3a8f] font-semibold">Applied</span>
+                        </div>
+                        <div className="text-[7px] font-semibold text-slate-700 mb-0.5">Senior UI/UX Designer needed for ongoing support</div>
+                        <div className="text-[6px] text-gray-300">blah blah blah blah blah blah blah blah</div>
+                      </div>
+                    </div>
+
+                    <div className="flex-1 bg-[#fafbfc] rounded-lg p-2">
+                      <div className="text-[8px] font-bold text-gray-900 mb-1.5">Filter</div>
+                      {[
+                        { l: 'Full Time', c: false }, { l: 'Part Time', c: true },
+                        { l: 'Hourly', c: false }, { l: 'Fixed Rate', c: true }, { l: 'Worldwide', c: false },
+                      ].map((o) => (
+                        <div key={o.l} className="flex items-center gap-1 mb-1">
+                          <div className={`w-[9px] h-[9px] rounded-[2px] shrink-0 flex items-center justify-center ${o.c ? 'bg-[#1a3a8f]' : 'bg-white border border-gray-300'}`}>
+                            {o.c && <span className="text-white text-[6px] leading-none">✓</span>}
+                          </div>
+                          <span className="text-[7px] text-slate-600">{o.l}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Teal R badge */}
+              <div
+                data-aos="zoom-in" data-aos-delay="350"
+                className="absolute right-[-18px] w-16 h-16 rounded-full flex items-center justify-center shadow-[0_8px_24px_rgba(6,182,212,0.4)] z-30"
+                style={{ top: '42%', background: 'linear-gradient(135deg, #22d3ee 0%, #0e7490 100%)' }}
+              >
+                <svg width="30" height="34" viewBox="0 0 30 34" fill="none">
+                  <path d="M7 5 L7 29 M7 5 L18 5 C22 5 25 8 25 12 C25 16 22 19 18 19 L7 19 M16 19 L25 29" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
             </div>
 
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1a3a8f] text-white font-semibold hover:bg-[#0f2060] transition-all duration-200 hover:-translate-y-0.5 shadow-lg hover:shadow-[#1a3a8f]/30 hover:shadow-xl"
+            {/* Candidate card 1 */}
+            <div
+              data-aos="fade-up" data-aos-delay="250"
+              className="absolute bottom-[70px] left-[-10px] bg-white rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.12)] py-3 pl-3.5 pr-7 flex items-center gap-3.5 min-w-[230px] z-[25]"
             >
-              Browse Global Jobs
-              <span>→</span>
-            </a>
-          </div>
+              <PersonAvatar size={48} />
+              <div>
+                <div className="text-[10px] font-bold text-[#d97706] uppercase tracking-wide mb-0.5">Python Developer</div>
+                <div className="text-base font-bold text-gray-900">Felonious Gru</div>
+              </div>
+            </div>
 
-          {/* App mockup */}
-          <div className="flex-1 flex justify-center lg:justify-end">
-            <MockAppUI />
+            {/* Candidate card 2 */}
+            <div
+              data-aos="fade-up" data-aos-delay="400"
+              className="absolute bottom-[-10px] right-[-10px] bg-white rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.12)] py-3 pl-3.5 pr-7 flex items-center gap-3.5 min-w-[230px] z-[25]"
+            >
+              <PersonAvatar size={48} />
+              <div>
+                <div className="text-[10px] font-bold text-[#06b6d4] uppercase tracking-wide mb-0.5">Front End Wizard</div>
+                <div className="text-base font-bold text-gray-900">Mel Muselphiem</div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

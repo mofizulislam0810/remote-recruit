@@ -1,84 +1,107 @@
-import { ArrowRight, Briefcase, User } from 'lucide-react'
+import Button from './ui/Button'
+
+function CheckIcon() {
+  return (
+    <div className="w-5 h-5 rounded-full shrink-0 bg-[#1d3a8f] flex items-center justify-center mt-px">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    </div>
+  )
+}
+
+function XIcon() {
+  return (
+    <div className="w-5 h-5 rounded-full shrink-0 bg-[#cbd5e1] flex items-center justify-center mt-px">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={3.5} strokeLinecap="round">
+        <line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    </div>
+  )
+}
+
+const freeFeatures = [
+  { label: '1 Active Job', included: true },
+  { label: 'Basic List Placement', included: true },
+  { label: 'Unlimited Job Applicants', included: false },
+  { label: 'Invite Anyone to Apply to Your Jobs', included: false },
+]
+
+const premiumFeatures = [
+  'Unlimited Job Posts',
+  'Instant Job Post Approval',
+  'Premium List Placement',
+  'Unlimited Job Applicants',
+]
+
+const planBox = 'w-[130px] min-h-[120px] rounded-[14px] flex flex-col items-center justify-center shrink-0'
 
 export default function CTA() {
   return (
-    <section id="about" className="hero-gradient py-20 md:py-32 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 right-0">
-        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="w-full h-12 md:h-20" fill="#ffffff">
-          <path d="M0,40 C480,0 960,80 1440,40 L1440,0 L0,0 Z" />
+    <section className="bg-white pt-14 md:pt-[60px] relative overflow-hidden">
+      <div data-aos="fade-up" className="text-center mb-11 px-5 relative z-[3]">
+        <h2 className="text-3xl md:text-[2.6rem] font-extrabold text-gray-900">Help Is One Click Away</h2>
+      </div>
+
+      {/* Blue wave behind cards */}
+      <div className="absolute inset-x-0 bottom-0 h-[58%] z-[1]">
+        <svg viewBox="0 0 1440 500" preserveAspectRatio="none" className="w-full h-full block">
+          <defs>
+            <linearGradient id="ctaBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#2a5298" />
+              <stop offset="100%" stopColor="#1c3f8f" />
+            </linearGradient>
+          </defs>
+          <path d="M0,70 C380,10 1020,90 1440,35 L1440,500 L0,500 Z" fill="url(#ctaBlue)" />
         </svg>
       </div>
 
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-20 w-72 h-72 bg-[#06b6d4] rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-20 w-80 h-80 bg-white rounded-full blur-3xl" />
-      </div>
+      {/* Pricing cards */}
+      <div className="max-w-4xl mx-auto px-5 sm:px-10 pb-[70px] flex flex-col sm:flex-row gap-6 justify-center relative z-[3]">
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14" data-aos="fade-up">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-5">
-            Ready to Start Your{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#06b6d4] to-[#60a5fa]">
-              Remote Journey?
-            </span>
-          </h2>
-          <p className="text-white/70 text-lg max-w-xl mx-auto">
-            Join thousands of candidates and employers already transforming how the world works remotely.
-          </p>
+        {/* Free card */}
+        <div data-aos="fade-up" data-aos-delay="100" className="flex-1 min-w-0 sm:min-w-[300px] max-w-md mx-auto sm:mx-0 bg-white rounded-[20px] shadow-[0_12px_40px_rgba(15,30,80,0.12)] p-7 flex flex-col">
+          <div className="flex gap-6 mb-7">
+            <div className={planBox} style={{ background: 'linear-gradient(135deg, #eaf1fe 0%, #dceafe 100%)' }}>
+              <span className="text-[26px] font-extrabold text-[#3b82f6]">Free</span>
+              <span className="text-[13px] text-gray-500 font-medium">Basic</span>
+            </div>
+            <div className="flex-1 flex flex-col gap-[13px] justify-center">
+              {freeFeatures.map((f) => (
+                <div key={f.label} className="flex items-start gap-2.5">
+                  {f.included ? <CheckIcon /> : <XIcon />}
+                  <span className={`text-sm font-medium leading-snug ${f.included ? 'text-gray-900' : 'text-gray-400'}`}>{f.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <Button as="a" href="#" variant="outlineNavy" size="md" className="!rounded-xl w-full !py-3.5">Get Started</Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-          {/* Candidate card */}
-          <div
-            data-aos="fade-right"
-            data-aos-delay="100"
-            className="bg-white/10 backdrop-blur-sm rounded-2xl p-7 border border-white/20 hover:bg-white/15 transition-all duration-300 hover:-translate-y-1 group"
-          >
-            <div className="w-12 h-12 rounded-xl bg-[#06b6d4] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-              <User size={22} className="text-white" />
+        {/* Premium card */}
+        <div data-aos="fade-up" data-aos-delay="200" className="flex-1 min-w-0 sm:min-w-[300px] max-w-md mx-auto sm:mx-0 bg-white rounded-[20px] shadow-[0_12px_40px_rgba(15,30,80,0.12)] p-7 flex flex-col">
+          <div className="flex gap-6 mb-7">
+            <div className={`${planBox} p-3`} style={{ background: 'linear-gradient(135deg, #eaf1fe 0%, #dceafe 100%)' }}>
+              <div className="flex items-center gap-[5px] bg-white rounded-full pl-1 pr-2.5 py-1 mb-3 shadow-[0_2px_8px_rgba(0,0,0,0.08)]">
+                <div className="w-5 h-5 rounded-full flex items-center justify-center" style={{ background: 'linear-gradient(135deg,#e0f2fe,#bae6fd)' }}>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 2C8 8 4 10 4 15a8 8 0 0016 0c0-5-4-7-8-13z" fill="#0891b2" /></svg>
+                </div>
+                <span className="text-xs font-bold text-gray-900">Premium</span>
+              </div>
+              <span className="text-2xl font-extrabold text-[#3b82f6]">$79.99</span>
+              <span className="text-xs text-gray-500">Per Month</span>
             </div>
-            <h3 className="text-xl font-bold text-white mb-3">I'm a Candidate</h3>
-            <p className="text-white/65 text-sm leading-relaxed mb-6">
-              Showcase your talent, get discovered by global employers, and land your dream remote role.
-              No fees, no limits.
-            </p>
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#1a3a8f] font-semibold text-sm hover:bg-[#06b6d4] hover:text-white transition-all duration-200"
-            >
-              Create Profile <ArrowRight size={16} />
-            </a>
-          </div>
-
-          {/* Employer card */}
-          <div
-            data-aos="fade-left"
-            data-aos-delay="200"
-            className="bg-[#06b6d4]/20 backdrop-blur-sm rounded-2xl p-7 border border-[#06b6d4]/30 hover:bg-[#06b6d4]/30 transition-all duration-300 hover:-translate-y-1 group"
-          >
-            <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-              <Briefcase size={22} className="text-[#1a3a8f]" />
+            <div className="flex-1 flex flex-col gap-[13px] justify-center">
+              {premiumFeatures.map((f) => (
+                <div key={f} className="flex items-center gap-2.5">
+                  <CheckIcon />
+                  <span className="text-sm font-medium text-gray-900">{f}</span>
+                </div>
+              ))}
             </div>
-            <h3 className="text-xl font-bold text-white mb-3">I'm an Employer</h3>
-            <p className="text-white/65 text-sm leading-relaxed mb-6">
-              Post jobs for free, search global talent, and build the remote team that will take your business to the next level.
-            </p>
-            <a
-              href="#"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#06b6d4] text-white font-semibold text-sm hover:bg-[#0891b2] transition-all duration-200"
-            >
-              Post a Job <ArrowRight size={16} />
-            </a>
           </div>
+          <Button as="a" href="#" variant="navy" size="md" className="!rounded-xl w-full !py-3.5">Get Started</Button>
         </div>
-      </div>
-
-      {/* Bottom wave */}
-      <div className="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="w-full h-12 md:h-20" fill="#111827">
-          <path d="M0,60 C360,20 1080,80 1440,40 L1440,80 L0,80 Z" />
-        </svg>
       </div>
     </section>
   )

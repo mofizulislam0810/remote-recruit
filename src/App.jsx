@@ -7,7 +7,7 @@ import Hero from './components/Hero'
 import GlobalReach from './components/GlobalReach'
 import Features from './components/Features'
 import HowItWorks from './components/HowItWorks'
-import Testimonials from './components/Testimonials'
+import GetStarted from './components/GetStarted'
 import CommonQuestions from './components/CommonQuestions'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
@@ -31,7 +31,7 @@ export default function App() {
         <GlobalReach />
         <Features />
         <HowItWorks />
-        <Testimonials />
+        <GetStarted />
         <CommonQuestions />
         <CTA />
       </main>

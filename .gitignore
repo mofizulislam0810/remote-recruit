@@ -12,11 +12,27 @@ dist
 dist-ssr
 *.local
 
+# Build / tooling caches
+.cache
+.vite
+.eslintcache
+coverage
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Deployment
+.vercel
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj

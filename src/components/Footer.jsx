@@ -1,115 +1,46 @@
-const footerLinks = {
-  Product: ['Features', 'How It Works', 'Pricing', 'Blog', 'Changelog'],
-  Company: ['About Us', 'Careers', 'Press', 'Partners', 'Contact'],
-  Candidates: ['Find Jobs', 'Build Profile', 'Salary Explorer', 'Career Resources', 'Remote Tips'],
-  Employers: ['Post Jobs', 'Search Talent', 'Team Plans', 'Hiring Guide', 'API Access'],
-}
-
-const SocialIcon = ({ type }) => {
-  const icons = {
-    twitter: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-    ),
-    linkedin: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-      </svg>
-    ),
-    github: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-      </svg>
-    ),
-    instagram: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-      </svg>
-    ),
-    mail: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4">
-        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-        <polyline points="22,6 12,13 2,6" />
-      </svg>
-    ),
-  }
-  return icons[type] || null
-}
+import Container from './ui/Container'
+import { LogoMark } from './ui/Logo'
 
 const socials = [
-  { type: 'twitter', label: 'Twitter', href: '#' },
-  { type: 'linkedin', label: 'LinkedIn', href: '#' },
-  { type: 'github', label: 'GitHub', href: '#' },
-  { type: 'instagram', label: 'Instagram', href: '#' },
-  { type: 'mail', label: 'Email', href: '#' },
+  { label: 'Facebook', svg: <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill="none" /> },
+  { label: 'Instagram', svg: <><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" strokeWidth={2} fill="none" /><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth={2} fill="none" /><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" /></> },
+  { label: 'X', svg: <path d="M4 4l16 16M20 4L4 20" stroke="currentColor" strokeWidth={2} strokeLinecap="round" /> },
+  { label: 'Twitter', svg: <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill="none" /> },
+  { label: 'LinkedIn', svg: <><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="currentColor" strokeWidth={2} fill="none" /><circle cx="4" cy="4" r="2" stroke="currentColor" strokeWidth={2} fill="none" /></> },
+  { label: 'Snapchat', svg: <path d="M12 2C8 2 5 5 5 9c0 2 .5 3.5 1 4.5-.5.5-2 1-2 2s2 1.5 2.5 2c0 .5-.5 1-1 1.5 1 .5 3 1 6.5 1s5.5-.5 6.5-1c-.5-.5-1-1-1-1.5.5-.5 2.5-1 2.5-2s-1.5-1.5-2-2c.5-1 1-2.5 1-4.5 0-4-3-7-7-7z" stroke="currentColor" strokeWidth={2} fill="none" strokeLinejoin="round" /> },
 ]
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-400">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top section */}
-        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 border-b border-gray-800">
-          {/* Brand column */}
-          <div className="lg:col-span-2">
-            <a href="#" className="flex items-center gap-2 mb-5">
-              <div className="w-9 h-9 rounded-lg bg-[#06b6d4] flex items-center justify-center">
-                <span className="text-white font-black text-lg">R</span>
-              </div>
-              <div className="flex flex-col leading-tight">
-                <span className="text-white font-bold text-base">Remote</span>
-                <span className="text-[#06b6d4] font-bold text-base -mt-1">Recruit</span>
-              </div>
-            </a>
-            <p className="text-sm leading-relaxed mb-6 max-w-xs">
-              The world's first truly global job board. Connecting talent with opportunity — no fees, no barriers.
-            </p>
-            {/* Social links */}
-            <div className="flex gap-3">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  aria-label={s.label}
-                  className="w-8 h-8 rounded-lg bg-gray-800 flex items-center justify-center hover:bg-[#1a3a8f] hover:text-white transition-all duration-200"
-                >
-                  <SocialIcon type={s.type} />
-                </a>
-              ))}
-            </div>
-          </div>
+    <footer className="relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #1c3f8f 0%, #1a3a8f 60%, #18337d 100%)' }}>
+      <div className="absolute -bottom-32 -right-20 w-[420px] h-[420px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 70%)' }} />
 
-          {/* Link columns */}
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
-              <h4 className="text-white text-sm font-bold mb-4 uppercase tracking-wider">{category}</h4>
-              <ul className="space-y-2.5">
-                {links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-sm hover:text-white transition-colors duration-200 hover:translate-x-1 inline-block"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <Container className="py-12 md:py-14 flex flex-col sm:flex-row items-center justify-between gap-8 relative z-10">
+        {/* Logo */}
+        <a href="#" className="flex items-center gap-3 no-underline">
+          <LogoMark size={48} />
+          <div className="leading-[1.1]">
+            <div className="text-[28px] font-extrabold text-white tracking-tight"><span className="text-[#22d3ee]">R</span>emote</div>
+            <div className="text-[28px] font-extrabold text-white tracking-tight -mt-1"><span className="text-[#22d3ee]">R</span>ecruit</div>
+          </div>
+        </a>
+
+        {/* Socials */}
+        <div className="flex gap-2.5 flex-wrap justify-center">
+          {socials.map((s) => (
+            <a key={s.label} href="#" aria-label={s.label}
+              className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/70 no-underline transition-all duration-200 hover:bg-[#06b6d4]/30 hover:text-white">
+              <svg width="16" height="16" viewBox="0 0 24 24">{s.svg}</svg>
+            </a>
           ))}
         </div>
+      </Container>
 
-        {/* Bottom bar */}
-        <div className="py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-500">
-            © {new Date().getFullYear()} RemoteRecruit. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6 text-sm">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>
-          </div>
+      {/* Bottom bar */}
+      <div className="border-t border-white/10 py-5 flex justify-center items-center relative z-10">
+        <div className="shadow-[0_4px_16px_rgba(6,182,212,0.35)] rounded-[12px]">
+          <LogoMark size={42} />
         </div>
       </div>
     </footer>

@@ -1,106 +1,64 @@
 import { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
+import Button from './ui/Button'
+import Container from './ui/Container'
+import Logo from './ui/Logo'
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 10)
+    window.addEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  const navLinks = [
-    { label: 'Features', href: '#features' },
-    { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'About', href: '#about' },
-  ]
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-[#0f2060]/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
+      className={`fixed top-0 inset-x-0 z-[100] transition-all duration-300 ${
+        scrolled ? 'bg-[#0d1f6e]/95 backdrop-blur-md shadow-[0_2px_20px_rgba(0,0,0,0.25)]' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 rounded-lg bg-[#06b6d4] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-              <span className="text-white font-black text-lg leading-none">R</span>
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="text-white font-bold text-base">Remote</span>
-              <span className="text-[#06b6d4] font-bold text-base -mt-1">Recruit</span>
-            </div>
-          </a>
-
-          {/* Desktop nav links */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-white/80 hover:text-white text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#06b6d4] hover:after:w-full after:transition-all"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+      <Container>
+        <div className="flex items-center justify-between h-[68px]">
+          <Logo markSize={38} />
 
           {/* Desktop CTAs */}
-          <div className="hidden md:flex items-center gap-4">
-            <a
-              href="#"
-              className="text-white text-sm font-medium hover:text-[#06b6d4] transition-colors duration-200"
-            >
+          <div className="hidden md:flex items-center gap-6">
+            <a href="#" className="text-white text-[15px] font-medium no-underline hover:text-[#06b6d4] transition-colors">
               Sign In
             </a>
-            <a
-              href="#"
-              className="px-5 py-2 rounded-full border-2 border-[#06b6d4] text-[#06b6d4] text-sm font-semibold hover:bg-[#06b6d4] hover:text-white transition-all duration-200 btn-glow"
-            >
+            <Button as="a" href="#" variant="signup" size="sm">
               Sign Up
-            </a>
+            </Button>
           </div>
 
-          {/* Mobile menu toggle */}
+          {/* Mobile toggle */}
           <button
-            className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
+            className="md:hidden text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
-      </div>
+      </Container>
 
       {/* Mobile dropdown */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          menuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-        } bg-[#0f2060]/98 backdrop-blur-md border-t border-white/10`}
+        className={`md:hidden overflow-hidden transition-all duration-300 bg-[#0d1f6e]/98 backdrop-blur-md ${
+          menuOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'
+        }`}
       >
-        <div className="px-4 pt-4 pb-6 flex flex-col gap-4">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-white/80 hover:text-[#06b6d4] text-sm font-medium py-2 border-b border-white/10 last:border-0 transition-colors"
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-          <div className="flex flex-col gap-3 pt-2">
-            <a href="#" className="text-center text-white text-sm font-medium py-2 hover:text-[#06b6d4] transition-colors">
-              Sign In
-            </a>
-            <a href="#" className="text-center px-5 py-2.5 rounded-full border-2 border-[#06b6d4] text-[#06b6d4] text-sm font-semibold hover:bg-[#06b6d4] hover:text-white transition-all">
-              Sign Up
-            </a>
+        <div className="px-6 py-5 flex flex-col gap-4">
+          <a href="#features" className="text-white/80 text-sm font-medium no-underline hover:text-[#06b6d4] transition-colors" onClick={() => setMenuOpen(false)}>Features</a>
+          <a href="#how-it-works" className="text-white/80 text-sm font-medium no-underline hover:text-[#06b6d4] transition-colors" onClick={() => setMenuOpen(false)}>How It Works</a>
+          <a href="#faq" className="text-white/80 text-sm font-medium no-underline hover:text-[#06b6d4] transition-colors" onClick={() => setMenuOpen(false)}>FAQ</a>
+          <div className="flex items-center gap-4 pt-1">
+            <a href="#" className="text-white text-sm font-medium no-underline hover:text-[#06b6d4] transition-colors">Sign In</a>
+            <Button as="a" href="#" variant="signup" size="sm">Sign Up</Button>
           </div>
         </div>
       </div>

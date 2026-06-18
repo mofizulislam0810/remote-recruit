@@ -10,13 +10,11 @@ export default function ScrollToTop() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
-
   return (
     <button
-      onClick={scrollToTop}
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll to top"
-      className={`fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-[#1a3a8f] text-white flex items-center justify-center shadow-lg hover:bg-[#06b6d4] transition-all duration-300 btn-glow ${
+      className={`fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-[#1a3a8f] text-white flex items-center justify-center shadow-lg hover:bg-[#06b6d4] transition-all duration-300 ${
         visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
     >

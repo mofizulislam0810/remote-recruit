@@ -1,102 +1,80 @@
-import { DollarSign, Globe, Zap, Shield, Users, Award } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
+import Container from './ui/Container'
+import SectionHeading from './ui/SectionHeading'
+import Button from './ui/Button'
 
-const features = [
-  {
-    icon: DollarSign,
-    title: 'No Fees, Ever',
-    description:
-      'Unlike other platforms, RemoteRecruit never charges candidates or employers. Zero paywalls, zero hidden costs — full access for everyone.',
-    color: 'from-[#06b6d4] to-[#0891b2]',
-    delay: 100,
-  },
-  {
-    icon: Globe,
-    title: 'Truly Global',
-    description:
-      'Job listings and talent from 195+ countries. Whether you\'re hiring a developer in Lagos or a designer in Tokyo, we\'ve got you covered.',
-    color: 'from-[#1a3a8f] to-[#1e4bb8]',
-    delay: 200,
-  },
-  {
-    icon: Zap,
-    title: 'Smart Matching',
-    description:
-      'Our AI-powered matching engine connects the right talent with the right roles instantly — saving hours of manual screening.',
-    color: 'from-[#7c3aed] to-[#6d28d9]',
-    delay: 300,
-  },
-  {
-    icon: Shield,
-    title: 'Verified Profiles',
-    description:
-      'Every candidate and company is verified. Build trust from the first interaction with our comprehensive profile verification system.',
-    color: 'from-[#059669] to-[#047857]',
-    delay: 400,
-  },
-  {
-    icon: Users,
-    title: 'All Work Types',
-    description:
-      'Full-time, part-time, freelance, contract — whatever your work arrangement, RemoteRecruit supports it all in one platform.',
-    color: 'from-[#d97706] to-[#b45309]',
-    delay: 500,
-  },
-  {
-    icon: Award,
-    title: 'Talent Showcase',
-    description:
-      'Rich candidate profiles let you showcase portfolios, skills, certifications, and work history to stand out from the crowd.',
-    color: 'from-[#dc2626] to-[#b91c1c]',
-    delay: 600,
-  },
+const featureItems = [
+  'Up to 25 active job posts',
+  'Premium Placement & Visibility',
+  'Messaging anyone, unlimited',
+  'Unlimited invites',
+  'View all applicants',
+  'Unlimited invites to jobseekers',
 ]
-
-function FeatureCard({ icon: Icon, title, description, color, delay }) {
-  return (
-    <div
-      data-aos="fade-up"
-      data-aos-delay={delay}
-      className="group bg-white rounded-2xl p-6 border border-gray-100 card-hover shadow-sm"
-    >
-      <div
-        className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}
-      >
-        <Icon size={22} className="text-white" />
-      </div>
-      <h3 className="text-lg font-bold text-gray-900 mb-3">{title}</h3>
-      <p className="text-gray-500 text-sm leading-relaxed">{description}</p>
-    </div>
-  )
-}
 
 export default function Features() {
   return (
-    <section className="bg-gray-50 py-20 md:py-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <div className="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[#dbeafe] text-[#1a3a8f] text-sm font-semibold mb-4">
-            Platform Features
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight mb-5">
-            Everything You Need to{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1a3a8f] to-[#06b6d4]">
-              Succeed Remotely
-            </span>
-          </h2>
-          <p className="text-gray-500 text-lg leading-relaxed">
-            RemoteRecruit is built from the ground up with both candidates and employers
-            in mind — powerful, simple, and completely free.
-          </p>
-        </div>
+    <section className="bg-white py-16 md:py-20 overflow-hidden">
+      <Container>
+        <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
 
-        {/* Feature grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature) => (
-            <FeatureCard key={feature.title} {...feature} />
-          ))}
+          {/* ── Left: Membership card mockup ── */}
+          <div className="flex-1 w-full max-w-md lg:max-w-none relative pb-24 lg:pb-[100px]" data-aos="fade-right">
+            <div className="absolute -top-2.5 left-7 w-4 h-4 rounded-full bg-[#2563eb]" />
+
+            <div className="bg-white rounded-[20px] shadow-[0_8px_40px_rgba(0,0,0,0.09)] p-7 pb-6 border border-gray-100 relative max-w-[380px] mx-auto lg:mx-0">
+              <div className="text-xs text-gray-400 mb-1 font-medium">Your Membership Tier</div>
+              <div className="text-[26px] font-extrabold text-[#1a3a8f] mb-5">Premium</div>
+              <div className="text-[10px] font-bold text-gray-400 tracking-[0.1em] uppercase mb-3">Features</div>
+
+              <div className="flex flex-col gap-2.5 mb-6">
+                {featureItems.map((item) => (
+                  <div key={item} className="flex items-center gap-2.5">
+                    <CheckCircle2 size={18} className="text-[#06b6d4] shrink-0" strokeWidth={2.5} />
+                    <span className="text-sm text-slate-700 font-medium">{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Teal R badge */}
+              <div
+                data-aos="zoom-in" data-aos-delay="300"
+                className="absolute top-7 -right-7 w-[60px] h-[60px] rounded-full flex items-center justify-center shadow-[0_6px_20px_rgba(6,182,212,0.45)] z-10"
+                style={{ background: 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)' }}
+              >
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                  <path d="M10 8 L10 24 M10 8 L20 8 C23 8 25 10 25 13 C25 16 23 18 20 18 L10 18 M18 18 L25 24" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Payment card */}
+            <div
+              data-aos="fade-up" data-aos-delay="200"
+              className="absolute bottom-0 left-5 right-10 bg-white rounded-[14px] shadow-[0_6px_30px_rgba(0,0,0,0.09)] px-[18px] py-3.5 flex items-center gap-3.5 border border-gray-100 max-w-[340px]"
+            >
+              <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg, #003087 0%, #009cde 100%)' }}>
+                <span className="text-white text-sm font-black italic font-serif">P</span>
+              </div>
+              <div>
+                <div className="text-[11px] text-gray-400 font-medium mb-0.5">Upcoming Payment In...</div>
+                <div className="text-base font-bold text-gray-900">14 Days — $79.99</div>
+              </div>
+            </div>
+          </div>
+
+          {/* ── Right: Text ── */}
+          <div className="flex-1 w-full text-center lg:text-left" data-aos="fade-left">
+            <SectionHeading
+              pill="Actually Fee Free"
+              pillTone="teal"
+              title="Fee-Free Forever"
+              subtitle="We don't charge you fees and we don't put up paywalls. We're the bridge that connects job opportunities with the best candidates, with no middleman involved."
+              className="lg:items-start items-center mb-2"
+            />
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   )
 }
